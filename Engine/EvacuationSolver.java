@@ -11,7 +11,7 @@ public class EvacuationSolver {
         this.builder = builder;
     }
 
-    /** Apakah semua orang bisa dievakuasi dalam waktu k? */
+    // Apakah semua orang bisa dievakuasi dalam waktu k?
     private boolean feasible(int k) {
         FlowNetwork net = builder.timeLimit(k).build();
         int flow = new Dinic(net.graph).maxFlow(net.source, net.sink);
@@ -48,6 +48,6 @@ public class EvacuationSolver {
             if (f > 0) uses.add(new EvacuationResult.RouteUse(re.departTime, re.from, re.to, re.duration, f));
         }
         uses.sort((x, y) -> x.time != y.time ? Integer.compare(x.time, y.time) : Integer.compare(x.from, y.from));
-        return EvacuationResult.of(best, uses);
+        return new EvacuationResult(best, uses);
     }
 }

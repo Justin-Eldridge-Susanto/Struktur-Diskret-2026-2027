@@ -4,6 +4,7 @@ import java.util.List;
 
 //mengeluarkan output laporan rute dan waktu optimal
 public class EvacuationResult {
+    //innerclass seperti yang pada flownetwork untuk membantu mencatat catatan
     public static class RouteUse {
         public final int time, from, to, duration;
         public final int people;
@@ -17,34 +18,30 @@ public class EvacuationResult {
         }
     }
 
-    private final boolean possible;
+    //attributes
     private final int minTime;
     private final List<RouteUse> uses;
 
-    private EvacuationResult(boolean possible, int minTime, List<RouteUse> uses) {
-        this.possible = possible;
+    //constructor
+    public EvacuationResult(int minTime, List<RouteUse> uses) {
         this.minTime = minTime;
         this.uses = uses;
     }
 
-    public static EvacuationResult of(int minTime, List<RouteUse> uses) {
-        return new EvacuationResult(true, minTime, uses);
+    //getter
+    public int getMinTime() { 
+        return minTime; 
     }
-
-    public boolean isPossible() { return possible; }
-    public int getMinTime() { return minTime; }
-    public List<RouteUse> getUses() { return uses; }
+    public List<RouteUse> getUses() { 
+        return uses; 
+    }
 
     @Override
     public String toString() {
-        if (!possible) return "Evakuasi tidak mungkin dilakukan.";
         StringBuilder sb = new StringBuilder();
-        sb.append("Waktu minimum: ").append(minTime).append('\n');
-        sb.append("Rute yang digunakan (waktu berangkat, dari -> ke, durasi, jumlah orang):");
+        sb.append(String.format("Waktu minimum: %d\n",minTime));
         for (RouteUse u : uses) {
-            //TODO:FIX JANGAN APPEND SEMUA BEGO!!!
-            sb.append("\nt=").append(u.time).append(" : ").append(u.from).append(" -> ").append(u.to)
-              .append(" (d=").append(u.duration).append(") : ").append(u.people).append(" orang");
+            sb.append(String.format("t=%d : %d -> %d (d=%d) : %d orang\n", u.time, u.from, u.to, u.duration, u.people));
         }
         return sb.toString();
     }

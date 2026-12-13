@@ -9,7 +9,7 @@ diambil dari https://www.geeksforgeeks.org/dsa/dinics-algorithm-maximum-flow/
  */
 public class FlowGraph implements Graph {
     //constants nnt atur aja sesuai ketentuan soal
-    public static final int MAX_NODES = 100000;//ini soalnya kyknya reasonable? blm cek untuk nilai yg lbh gede dr dan rada takut mkn lama sih, meskipun perkiraan 100-1000 jg msh aman
+    public static final int MAX_NODES = 1000000;//ini soalnya kyknya reasonable? blm cek untuk nilai yg lbh gede dr dan rada takut mkn lama sih, meskipun perkiraan 100-1000 jg msh aman
 
     //attributes
     //NOTE: implementasi adjacency list dengan Map lebih ribet kyknya nnt tipe datanya hrs Map<int, Map<int, int>> dan mikirinya udh pusing
@@ -50,7 +50,7 @@ public class FlowGraph implements Graph {
         Edge a = new Edge(v, 0, capacity, adj[v].size());
 
         // reverse edge, logikanya sama seperti di atas, hanya from dan to dibalik
-        Edge b = new Edge(v, 0, 0, adj[u].size());
+        Edge b = new Edge(u, 0, 0, adj[u].size());
 
         adj[u].add(a);
         adj[v].add(b);
