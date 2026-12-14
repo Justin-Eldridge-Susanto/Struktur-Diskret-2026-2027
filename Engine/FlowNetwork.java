@@ -1,12 +1,10 @@
 package Engine;
 
-import Structures.Edge;
-import Structures.RouteEdge;
 import Structures.Graph;
+import Structures.RouteEdge;
 import java.util.List;
 //output dari class NetworkBuilder, digunakan untuk dinic dan solver
 public class FlowNetwork {
-
 
     public final Graph graph; //graf awal
     public final int source;  //jumlah source

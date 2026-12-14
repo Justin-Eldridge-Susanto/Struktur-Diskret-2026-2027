@@ -39,7 +39,12 @@ public class Dinic {
         return total;
     }
 
-    /** Memberi level pada node mengembalikan true jika t masih terjangkau. */
+    /** memberi level pada setiap node
+     * 
+     * @param s start node (S*)
+     * @param t terminal node (T*)
+     * @return true jika ada rute dari s ke t
+     */
     private boolean bfs(int s, int t) {
         //inisialisasi array
         level = new int[g.nodeCount()];//level[i] adalah level dari node i
@@ -60,7 +65,7 @@ public class Dinic {
         return level[t] >= 0;
     }
 
-    /** dfs untuk mengirim satu jalur aliran lewat edge yang naik tepat satu level. */
+    //send flow seperti gfg
     private int sendFlow(int u, int flow, int t, int[] start) {
         if (u == t) return flow;
 

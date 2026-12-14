@@ -23,7 +23,7 @@ public class NetworkBuilder {
     //fungsi buildernya
     public NetworkBuilder locations(int count) {//penambahan jumlah lokasi N
         this.n = count;
-        this.adj = new List[count + 1];
+        this.adj = new List[count + 1];//type safety check, idk how to fix, butuh unchecked conversionn to conform to List<int[]>[]
         for (int i = 0; i <= count; i++) adj[i] = new ArrayList<>();
         return this;
     }
@@ -53,43 +53,38 @@ public class NetworkBuilder {
 
     //baca input
     public NetworkBuilder read(){
-        Scanner scanner = new Scanner(System.in);
-        int N = scanner.nextInt();
-        int M = scanner.nextInt();
-        int K = scanner.nextInt();
-        int T = scanner.nextInt();
-        locations(N);
-        for (int i = 0; i < M; i++) {
-            int u = scanner.nextInt(), v = scanner.nextInt(), d = scanner.nextInt(), a = scanner.nextInt();
-            route(u, v, d, a);
+        try(Scanner scanner = new Scanner(System.in)){//ktnya bs pk try ini
+            int N = scanner.nextInt();
+            int M = scanner.nextInt();
+            int K = scanner.nextInt();
+            int T = scanner.nextInt();
+            locations(N);
+            for (int i = 0; i < M; i++) {
+                int u = scanner.nextInt(), v = scanner.nextInt(), d = scanner.nextInt(), a = scanner.nextInt();
+                route(u, v, d, a);
+            }
+            for (int i = 0; i < K; i++) {
+                int loc = scanner.nextInt();
+                int w = scanner.nextInt();
+                start(loc, w);
+            }
+            for (int i = 0; i < T; i++) {
+                int terminalNode = scanner.nextInt();
+                exit(terminalNode);
+            }
         }
-        for (int i = 0; i < K; i++) {
-            int loc = scanner.nextInt();
-            int w = scanner.nextInt();
-            start(loc, w);
-        }
-        for (int i = 0; i < T; i++) exit(scanner.nextInt());
-        scanner.close();
         return this;
     }
 
-    //getter untuk solver
-    public int locationCount() { 
-        return n; 
-    }
-    public int maxDuration() { 
-        return maxDuration; 
-    }
-    public int totalPeople() { 
-        return totalPeople; 
-    }
-
     // proses pembuatan sebuah identifier unik untuk v(t)
+    //NOTE: init cm buat pengaksesan cpt, drpd search yg O(n), nambahin kompleksitas buat tiap query, dimap supaya query bs jd O(1), dengan hashmap
+    //ide dr hash map intinya cm infonya dihash, hash ini "unique" sehingga kl info di hash sangat dipastikan tidak ada hash yang sama untuk dua info berbeda, 
+    // jd kl kt nyari info, dia tinggal hash, trs lgsg dpt infonya
     private int key(int t, int v) {
         return v + t * (n + 1);//NOTE: ini bisa dilakukan karena pada suatu waktu t, hanya akan ada maksimal v node pada waktu tersebut, maka mapping ini tidak menyebabkan overlap
     }
 
-    //pembantu pembuat tem expanded node
+    //pembantu pembuat time expanded node
     private int nodeFor(FlowGraph g, Map<Integer, Integer> id, ArrayDeque<int[]> q, int v, int t) {
         Integer node = id.get(key(t, v));
         if (node == null) {
@@ -107,7 +102,7 @@ public class NetworkBuilder {
         int source = g.addNode();   // S*
         int sink = g.addNode();     // T*
         Map<Integer, Integer> id = new HashMap<>();//penggunan key untuk ke node graf
-        ArrayDeque<int[]> q = new ArrayDeque<>();
+        ArrayDeque<int[]> q = new ArrayDeque<>();//untuk bfs
         List<RouteEdge> routeEdges = new ArrayList<>();//ada konsiderasi untuk dipisah sih kyknya?
 
         // hubungkan S* ke semua lokasi awal 
