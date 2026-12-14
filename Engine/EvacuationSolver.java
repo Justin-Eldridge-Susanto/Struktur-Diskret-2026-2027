@@ -1,5 +1,6 @@
 package Engine;
 
+import Structures.RouteEdge;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,7 +12,7 @@ public class EvacuationSolver {
         this.builder = builder;
     }
 
-    // Apakah semua orang bisa dievakuasi dalam waktu k?
+    // cek apakah semua orang bisa dievakuasi dalam waktu k
     private boolean feasible(int k) {
         FlowNetwork net = builder.timeLimit(k).build();
         int flow = new Dinic(net.graph).maxFlow(net.source, net.sink);
@@ -43,7 +44,7 @@ public class EvacuationSolver {
         new Dinic(net.graph).maxFlow(net.source, net.sink);
 
         List<EvacuationResult.RouteUse> uses = new ArrayList<>();
-        for (FlowNetwork.RouteEdge re : net.routeEdges) {
+        for (RouteEdge re : net.routeEdges) {
             int f = re.edge.flow;   // kapasitas awal - residual
             if (f > 0) uses.add(new EvacuationResult.RouteUse(re.departTime, re.from, re.to, re.duration, f));
         }

@@ -2,6 +2,7 @@ package Engine;
 
 import Structures.Edge;
 import Structures.FlowGraph;
+import Structures.RouteEdge;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -107,7 +108,7 @@ public class NetworkBuilder {
         int sink = g.addNode();     // T*
         Map<Integer, Integer> id = new HashMap<>();//penggunan key untuk ke node graf
         ArrayDeque<int[]> q = new ArrayDeque<>();
-        List<FlowNetwork.RouteEdge> routeEdges = new ArrayList<>();//ada konsiderasi untuk dipisah sih kyknya?
+        List<RouteEdge> routeEdges = new ArrayList<>();//ada konsiderasi untuk dipisah sih kyknya?
 
         // hubungkan S* ke semua lokasi awal 
         for (int[] s : starts) {
@@ -127,7 +128,7 @@ public class NetworkBuilder {
                 if (t + d > k) continue;
                 int idV = nodeFor(g, id, q, v, t + d);
                 Edge e = g.addEdge(idU, idV, a);
-                routeEdges.add(new FlowNetwork.RouteEdge(e, u, v, t, d));
+                routeEdges.add(new RouteEdge(e, u, v, t, d));
             }
 
             //tambahkan juga kemungkinan jika harus menunggu

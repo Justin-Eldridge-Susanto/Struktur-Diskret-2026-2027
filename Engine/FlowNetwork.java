@@ -1,24 +1,12 @@
 package Engine;
 
 import Structures.Edge;
+import Structures.RouteEdge;
 import Structures.Graph;
 import java.util.List;
 //output dari class NetworkBuilder, digunakan untuk dinic dan solver
 public class FlowNetwork {
 
-    //inner class untuk pembantu pencatatan hasil optimal
-    public static class RouteEdge {
-        public final Edge edge;
-        public final int from, to, departTime, duration;
-
-        public RouteEdge(Edge edge, int from, int to, int departTime, int duration) {
-            this.edge = edge;
-            this.from = from;
-            this.to = to;
-            this.departTime = departTime;
-            this.duration = duration;
-        }
-    }
 
     public final Graph graph; //graf awal
     public final int source;  //jumlah source
