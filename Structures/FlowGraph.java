@@ -16,7 +16,6 @@ public class FlowGraph implements Graph {
     //NOTE: disini ngga butuh array prev yg nunjuk ke asal sebah edge soalnya ngga dipake aja
     //isi dari setiap array ini adalah data index node atau id sebuah edge
     //setiap edge yang ditambah memiliki id 0-MAX_EDGES
-    //nvm ternyata tinggal ngambil dr gfg bruh:'
     private List<Edge>[] adj;
     private int nodes;
     private int edges;
