@@ -53,7 +53,7 @@ public class NetworkBuilder {
 
     //baca input
     public NetworkBuilder read(){
-        try(Scanner scanner = new Scanner(System.in)){//ktnya bs pk try ini
+        try(Scanner scanner = new Scanner(System.in)){//
             int N = scanner.nextInt();
             int M = scanner.nextInt();
             int K = scanner.nextInt();
@@ -80,12 +80,12 @@ public class NetworkBuilder {
     //NOTE: init cm buat pengaksesan cpt, drpd search yg O(n), nambahin kompleksitas buat tiap query, dimap supaya query bs jd O(1), dengan hashmap
     //ide dr hash map intinya cm infonya dihash, hash ini "unique" sehingga kl info di hash sangat dipastikan tidak ada hash yang sama untuk dua info berbeda, 
     // jd kl kt nyari info, dia tinggal hash, trs lgsg dpt infonya
-    private int key(int t, int v) {
-        return v + t * (n + 1);//NOTE: ini bisa dilakukan karena pada suatu waktu t, hanya akan ada maksimal v node pada waktu tersebut, maka mapping ini tidak menyebabkan overlap
+    private Long key(int t, int v) {
+        return ((long)t << 32) | v;//NOTE: ini bisa dilakukan karena pada suatu waktu t, hanya akan ada maksimal v node pada waktu tersebut, maka mapping ini tidak menyebabkan overlap
     }
 
     //pembantu pembuat time expanded node
-    private int nodeFor(FlowGraph g, Map<Integer, Integer> id, ArrayDeque<int[]> q, int v, int t) {
+    private int nodeFor(FlowGraph g, Map<Long, Integer> id, ArrayDeque<int[]> q, int v, int t) throws IndexOutOfBoundsException{
         Integer node = id.get(key(t, v));
         if (node == null) {
             node = g.addNode();
@@ -96,12 +96,12 @@ public class NetworkBuilder {
     }
 
     //time expanded graph dengan batas k
-    public FlowNetwork build() {
+    public FlowNetwork build() throws IndexOutOfBoundsException{
         final int k = timeLimit;
         FlowGraph g = new FlowGraph();//pembuatan flow graph baru
         int source = g.addNode();   // S*
         int sink = g.addNode();     // T*
-        Map<Integer, Integer> id = new HashMap<>();//penggunan key untuk ke node graf
+        Map<Long, Integer> id = new HashMap<>();//penggunan key untuk ke node graf
         ArrayDeque<int[]> q = new ArrayDeque<>();//untuk bfs
         List<RouteEdge> routeEdges = new ArrayList<>();//ada konsiderasi untuk dipisah sih kyknya?
 
@@ -136,8 +136,8 @@ public class NetworkBuilder {
         // untuk setiap v(t) dengan v adalah simpul terminal, maka sambungkan ke T*
         boolean[] isExit = new boolean[n + 1];
         for (int e : exits) isExit[e] = true;
-        for (Map.Entry<Integer, Integer> en : id.entrySet()) {
-            int loc = (int) (en.getKey() % (n + 1));
+        for (Map.Entry<Long, Integer> en : id.entrySet()) {
+            int loc = (int)(en.getKey() & 0xffffffffL);
             if (isExit[loc]) g.addEdge(en.getValue(), sink, Integer.MAX_VALUE / 4);
         }
 

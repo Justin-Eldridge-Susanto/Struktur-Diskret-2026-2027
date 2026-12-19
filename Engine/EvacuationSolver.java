@@ -15,7 +15,7 @@ public class EvacuationSolver {
     }
 
     // cek apakah semua orang bisa dievakuasi dalam waktu k
-    private boolean feasible(int k) {
+    private boolean feasible(int k) throws IndexOutOfBoundsException{
         FlowNetwork net = builder.timeLimit(k).build();//buat flownetworknya
         int flow = new Dinic(net.graph).maxFlow(net.source, net.sink);//lakukan dinic
         return flow >= net.totalPeople;//jika flow minimal sejumlah orang, maka bisa
@@ -25,7 +25,7 @@ public class EvacuationSolver {
      * 
      * @return printable object Evacuation result, berupa string seperti format keluara
      */
-    public EvacuationResult solve() {
+    public EvacuationResult solve() throws IndexOutOfBoundsException, IllegalArgumentException{
         if (feasible(0)) return reconstruct(0);//cek apakah kondisi awal sudah langsung memenuhi (edgecase bahwa min time = 0)
 
         // cari R yang memungkinkan 
@@ -33,12 +33,14 @@ public class EvacuationSolver {
         boolean ok = feasible(R);
         while (!ok) {
             R *= 2;
+            if(R == 16_384) throw new IllegalArgumentException("-1");
             ok = feasible(R);
         }
-        // bisection
+        // bisection 
         int L = (R == 1) ? 0 : R / 2;
         while (R - L > 1) {
             int mid = L + (R - L) / 2;
+            // System.out.println("mid :" + mid + " " + feasible(mid));
             if (feasible(mid)) R = mid; else L = mid;
         }
         return reconstruct(R);//hasil bisectionya R, 

@@ -10,8 +10,8 @@ import java.util.List;
  * bkl lebih enak sih kl ini dihapus, msh ttp jalan jg tp butuh "good" oop design :)
  */ 
 public interface Graph {
-    int addNode();
-    Edge addEdge(int u, int v, int capacity);
+    int addNode() throws  Exception;
+    Edge addEdge(int u, int v, int capacity) ;
     int nodeCount();
     int edgeCount();
     List<Edge> edgesFrom(int u);
